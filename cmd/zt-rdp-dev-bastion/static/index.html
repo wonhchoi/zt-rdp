@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>zt-rdp Dev Viewer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="toolbar">
+    <span class="brand">zt-rdp</span>
+    <select id="serverSelect" title="Registered host"></select>
+    <button id="connectBtn">Connect</button>
+    <button id="disconnectBtn" disabled>Disconnect</button>
+    <span class="sep"></span>
+    <select id="displaySelect" disabled title="Monitor"></select>
+    <select id="codecSelect" title="Preferred codec">
+      <option value="h265" selected>HEVC (H.265)</option>
+      <option value="h264">H.264</option>
+    </select>
+    <select id="fpsSelect" title="Target FPS">
+      <option value="30">30 fps</option>
+      <option value="60" selected>60 fps</option>
+      <option value="120">120 fps</option>
+    </select>
+    <label class="toggle"><input type="checkbox" id="matchRes" /> Match res</label>
+    <button id="sasBtn" disabled title="Send Ctrl+Alt+Del">Ctrl+Alt+Del</button>
+    <button id="clipBtn" disabled title="Send clipboard text">Sync Clip</button>
+    <button id="fullBtn">Fullscreen</button>
+    <span id="status" class="status">Disconnected</span>
+  </header>
+  <main class="stage">
+    <canvas id="screen" tabindex="0"></canvas>
+    <div id="hud" class="hud">idle</div>
+  </main>
+  <script src="viewer.js"></script>
+</body>
+</html>

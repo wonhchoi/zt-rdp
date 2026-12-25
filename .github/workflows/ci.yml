@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26'
+      - name: Vet (host & Windows cross-target)
+        run: |
+          go vet ./...
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go vet ./...
+      - name: Test with race detector
+        run: go test -race -v ./...
+      - name: Cross-compile single Windows binary (CGO_ENABLED=0)
+        run: CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -ldflags="-s -w" -o bin/zt-rdp.exe ./cmd/zt-rdp
+      - name: Build dev bastion
+        run: go build -o bin/zt-rdp-dev-bastion ./cmd/zt-rdp-dev-bastion

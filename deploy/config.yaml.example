@@ -1,0 +1,50 @@
+# zt-rdp Windows configuration template
+# Recommended mode: bootstrap enrollment with zt-sshd-bastion (zero manual key copying).
+bootstrap:
+  bastion_url: "https://bastion.corp.local"
+  key: "ztb_REPLACE_WITH_BASTION_BOOTSTRAP_KEY"
+  port: 7443
+  # hostname: "win-ws-01.corp.local"   # optional; defaults to OS hostname
+  # tags:
+  #   role: "workstation"
+  #   os: "windows11"
+  wg_private_key_path: 'C:\ProgramData\zt-rdp\wg_private.key'
+  state_path: 'C:\ProgramData\zt-rdp\enrolled.yaml'
+
+# Alternative manual WireGuard mode (comment out bootstrap: above to use):
+# wireguard:
+#   private_key_path: 'C:\ProgramData\zt-rdp\wg_private.key'
+#   address: "10.100.0.50"
+#   port: 7443
+#   peer_public_key: "<BASTION_WG_PUBLIC_KEY>"
+#   endpoint: "bastion.corp.local:51820"
+#   allowed_ips: ["10.100.0.1/32"]
+#   persistent_keepalive: 25
+#   mtu: 1420
+
+# Alternative local dev mode (direct loopback TCP, mutually exclusive with wireguard:):
+# listen_addr: "127.0.0.1:7443"
+
+user_ca_path: 'C:\ProgramData\zt-rdp\user_ca.pub'
+host_key_path: 'C:\ProgramData\zt-rdp\ssh_host_ed25519_key'
+audit_log_path: 'C:\ProgramData\zt-rdp\logs\audit.ndjson'
+log_max_size_mb: 100
+log_max_backups: 5
+log_max_age_days: 7
+max_cert_ttl: "15m"
+
+# Optional allowlist of SSH certificate principals (empty allows any cert-signed principal).
+# allowed_principals:
+#   - "rdp-user"
+
+required_extensions:
+  - "source-ip@corp.local"
+  - "sso-user@corp.local"
+  - "session-id@corp.local"
+
+media:
+  preferred_codec: "h265"
+  default_fps: 60
+  max_bitrate_mbps: 50
+  restore_display_grace: "3s"
+  # synthetic_worker: false

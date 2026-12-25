@@ -1,0 +1,7 @@
+bin/
+build/
+*.exe
+*.pdb
+worker/build/
+.DS_Store
+data/

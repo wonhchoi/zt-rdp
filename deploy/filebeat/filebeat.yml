@@ -1,0 +1,10 @@
+filebeat.inputs:
+  - type: filestream
+    id: zt-rdp-audit
+    paths:
+      - 'C:\ProgramData\zt-rdp\logs\audit.ndjson'
+    parsers:
+      - ndjson:
+          keys_under_root: true
+          overwrite_keys: true
+          add_error_key: true
